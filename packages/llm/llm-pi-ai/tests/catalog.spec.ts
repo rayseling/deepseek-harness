@@ -1320,3 +1320,30 @@ describe('configurable-provider directory', () => {
     })
   })
 })
+
+describe('patched built-in catalog entries', () => {
+  it('registers deepseek-v4.1-flash-fast under opencode-go with inherited base fields', () => {
+    const models = getBuiltinModels('opencode-go') as readonly Model<Api>[]
+    const base = models.find(model => model.id === 'deepseek-v4.1-flash')
+    const fast = models.find(model => model.id === 'deepseek-v4.1-flash-fast')
+    if (base === undefined || fast === undefined) {
+      throw new Error('opencode-go is missing deepseek-v4.1-flash or its fast variant')
+    }
+
+    expect(fast).toEqual({
+      ...base,
+      id: 'deepseek-v4.1-flash-fast',
+      name: 'DeepSeek V4.1 Flash 1214 Fast',
+      cost: { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0 },
+    })
+    expect(fast.api).toBe('openai-completions')
+    expect(fast.baseUrl).toBe(base.baseUrl)
+    expect(fast.contextWindow).toBe(base.contextWindow)
+    expect(fast.maxTokens).toBe(base.maxTokens)
+    expect(fast.input).toEqual(base.input)
+    expect(fast.thinkingLevelMap).toEqual(base.thinkingLevelMap)
+    expect(fast.thinkingLevelMap?.off).toBeNull()
+    expect(fast.compat).toEqual(base.compat)
+    expect(getSupportedThinkingLevels(fast)).toEqual(getSupportedThinkingLevels(base))
+  })
+})

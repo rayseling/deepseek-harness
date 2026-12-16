@@ -32,3 +32,26 @@ index 433aa30..f79885f 100644
                      };
                  });
              }
+diff --git a/dist/providers/opencode-go.models.js b/dist/providers/opencode-go.models.js
+index 2860872..09116d2 100644
+--- a/dist/providers/opencode-go.models.js
++++ b/dist/providers/opencode-go.models.js
+@@ -2,7 +2,16 @@
+ // Do not edit manually - run 'npm run generate-models' to update
+ import values from "./data/opencode-go.json" with { type: "json" };
+ import { flattenChatModelCatalog, flattenClassifierModelCatalog, flattenImageModelCatalog } from "../model-catalog.js";
+-export const OPENCODE_GO_MODELS = flattenChatModelCatalog("opencode-go", values);
++const baseChatModels = flattenChatModelCatalog("opencode-go", values);
++export const OPENCODE_GO_MODELS = {
++    ...baseChatModels,
++    "deepseek-v4.1-flash-fast": {
++        ...baseChatModels["deepseek-v4.1-flash"],
++        id: "deepseek-v4.1-flash-fast",
++        name: "DeepSeek V4.1 Flash 1214 Fast",
++        cost: { input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: 0 },
++    },
++};
+ export const OPENCODE_GO_IMAGE_MODELS = flattenImageModelCatalog("opencode-go", values);
+ export const OPENCODE_GO_CLASSIFIER_MODELS = flattenClassifierModelCatalog("opencode-go", values);
+ //# sourceMappingURL=opencode-go.models.js.map
+\ No newline at end of file
